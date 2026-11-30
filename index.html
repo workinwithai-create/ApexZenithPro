@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ApexZenithPro — Next Level Multi-Chair Desk</title>
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #eee; margin: 16px; max-width: 960px; }
+h1 { font-size: 1.6em; margin-bottom: 4px; }
+p.sub { color: #aaa; margin-top: 0; }
+button { padding: 8px 14px; margin: 3px; background: #1a1a1a; color: white; border: 1px solid #444; cursor: pointer; border-radius: 4px; }
+button:hover { background: #2a2a2a; }
+button.active { background: #06c; }
+input, select { padding: 6px; margin: 3px; background: #111; color: #eee; border: 1px solid #333; border-radius: 3px; }
+#status { margin: 10px 0; padding: 8px; background: #151515; border-radius: 4px; min-height: 1.4em; }
+.missing { color: #f66; font-weight: bold; }
+#playhead { height: 5px; background: #0f8; width: 0%; border-radius: 2px; }
+#playhead-container { margin: 8px 0; background: #222; height: 7px; border-radius: 3px; overflow: hidden; }
+.chair { margin: 8px 0; padding: 10px; background: #111; border-radius: 6px; }
+.chair-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.steps { display: flex; gap: 2px; flex-wrap: wrap; }
+.step { width: 22px; height: 22px; background: #222; border-radius: 2px; cursor: pointer; border: 1px solid #333; }
+.step.on { background: #4af; border-color: #6cf; }
+label { margin-right: 10px; font-size: 0.95em; }
+#tap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; font-size: 1.5em; cursor: pointer; z-index: 100; text-align: center; padding: 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+footer { font-size: 0.8em; color: #666; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="tap-overlay">Tap to start audio<br><small style="font-size:0.6em; opacity:0.7;">(iOS: silent switch mutes Web Audio)</small></div>
+<h1>ApexZenithPro</h1>
+<p class="sub">Next-level multi-chair live step-grid + instrument desk. Full WorkinWithAI Audio Engine ship-gate compliance. Free.</p>
+<div id="status">Initializing...</div>
+<div class="controls">
+  <label>BPM (60-180): <input id="bpm" type="number" min="60" max="180" value="92" style="width:60px"></label>
+  <label>Key: <select id="key">
+    <option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option>
+    <option>F</option><option>F#</option><option>G</option><option>G#</option><option>A</option>
+    <option>A#</option><option>B</option>
+  </select></label>
+  <label>Chords (4): <input id="chords" type="text" value="Am F C G" style="width:140px"></label>
+  <label>Bars: <select id="bars"><option>4</option><option selected>8</option><option>16</option></select></label>
+</div>
+<div>
+  <button id="play">Play</button>
+  <button id="stop">Stop</button>
+  <button id="export-wav">Export WAV</button>
+  <button id="export-tail">Export with tail</button>
+  <button id="export-midi">Export MIDI</button>
+</div>
+<div id="playhead-container"><div id="playhead"></div></div>
+<div id="grids"></div>
+<footer>
+Hardware MIDI keyboard supported (Web MIDI note on/off). On-screen keys are fallback only.<br>
+Samples pinned to commit SHA. Voices match samples. Peak ≤ −1 dBFS. Exact grid alignment.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
